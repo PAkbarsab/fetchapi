@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Launch Page</title>
+</head>
+<body>
+  <button id="showDateBtn">Show Date</button>
+
+  <script>
+    // Utility function to format date as YYYY-MM-DD
+    function getCurrentDate() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    document.getElementById("showDateBtn").addEventListener("click", () => {
+      // Check if div already exists
+      let dateDiv = document.getElementById("dateDiv");
+
+      if (!dateDiv) {
+        // Create a new div if it doesn't exist
+        dateDiv = document.createElement("div");
+        dateDiv.id = "dateDiv";
+        document.body.appendChild(dateDiv);
+      }
+
+      // Update content of the div
+      dateDiv.textContent = getCurrentDate();
+    });
+  </script>
+</body>
+</html>
